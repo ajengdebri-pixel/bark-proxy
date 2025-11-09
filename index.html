@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrzqy AI Voice 🎙️</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Pastikan tampilannya seperti versi kamu */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #101010, #1c1c1c);
+      color: #f8f8f8;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+    .container {
+      background: #181818;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.05);
+      max-width: 650px;
+      margin: auto;
+      padding: 25px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+      background: #222;
+      color: #fff;
+    }
+    select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    select {
+      background: #2a2a2a;
+      color: white;
+    }
+    button {
+      background: #4a6cf7;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #3652c8;
+    }
+    audio {
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 8px;
+    }
+    .status {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎧 Arrzqy AI Voice (Bark)</h1>
+    <textarea id="textInput" placeholder="Ketik teks kamu di sini..."></textarea>
+
+    <select id="voiceSelect">
+      <option value="0">🇮🇩 Dimas – Pria</option>
+      <option value="1">🇮🇩 Raka – Pria</option>
+      <option value="2">🇮🇩 Budi – Pria</option>
+      <option value="3">🇮🇩 Hendra – Pria</option>
+      <option value="4">🇮🇩 Taufik – Pria</option>
+      <option value="5">🇮🇩 Ayu – Wanita</option>
+      <option value="6">🇮🇩 Sinta – Wanita</option>
+      <option value="7">🇮🇩 Rani – Wanita</option>
+      <option value="8">🇮🇩 Yetty – Wanita</option>
+      <option value="9">🇮🇩 Intan – Wanita</option>
+    </select>
+
+    <button id="generateBtn">🔊 Ubah Jadi Suara</button>
+    <audio id="audioPlayer" controls style="display:none;"></audio>
+    <p class="status" id="statusText">Masukkan teks dan klik tombol di atas.</p>
+  </div>
+
+  <script>
+    const HF_TOKEN = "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"; // masukkan token Hugging Face Bark kamu
+    const MODEL_URL = "https://api-inference.huggingface.co/models/suno/bark-small";
+
+    const textInput = document.getElementById("textInput");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusText = document.getElementById("statusText");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    const voices = [
+      { name: "Dimas", rate: 1.0, pitch: 1.0 },
+      { name: "Raka", rate: 0.95, pitch: 0.9 },
+      { name: "Budi", rate: 1.1, pitch: 1.1 },
+      { name: "Hendra", rate: 0.9, pitch: 1.05 },
+      { name: "Taufik", rate: 1.05, pitch: 0.95 },
+      { name: "Ayu", rate: 1.0, pitch: 1.1 },
+      { name: "Sinta", rate: 1.15, pitch: 1.25 },
+      { name: "Rani", rate: 0.95, pitch: 0.9 },
+      { name: "Yetty", rate: 1.05, pitch: 1.3 },
+      { name: "Intan", rate: 1.2, pitch: 1.25 },
+    ];
+
+    generateBtn.addEventListener("click", async () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        alert("Masukkan teks terlebih dahulu!");
+        return;
+      }
+
+      const selected = voices[voiceSelect.value];
+      statusText.textContent = `⏳ Membuat suara ${selected.name}...`;
+      generateBtn.disabled = true;
+      generateBtn.textContent = "Sedang Memproses...";
+
+      try {
+        const response = await fetch(MODEL_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${HF_TOKEN}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ inputs: text })
+        });
+
+        if (!response.ok) throw new Error("Gagal membuat suara!");
+
+        const blob = await response.blob();
+        const audioUrl = URL.createObjectURL(blob);
+        audioPlayer.src = audioUrl;
+        audioPlayer.style.display = "block";
+        audioPlayer.play();
+
+        statusText.textContent = `✅ Suara ${selected.name} berhasil diputar!`;
+      } catch (err) {
+        statusText.textContent = "❌ Terjadi kesalahan: " + err.message;
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "🔊 Ubah Jadi Suara";
+      }
+    });
+  </script>
+</body>
+</html>

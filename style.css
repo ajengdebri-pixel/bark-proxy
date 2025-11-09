@@ -1,0 +1,200 @@
+/* General layout adjustments for the design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #4CAF50;
+}
+
+p {
+    font-size: 1em;
+    color: #777;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-container {
+    width: 100%;
+}
+
+/* Label Styling */
+label {
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 1.1em;
+    display: block;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    resize: vertical;
+}
+
+/* Voice select container with preview button */
+.voice-select-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.preview-btn {
+    background-color: transparent;
+    color: #007bff;
+    font-size: 1.5em;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* Slider containers for speed and pitch */
+.slider-container {
+    width: 100%;
+    margin-top: 20px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 5px;
+}
+
+span {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+    font-size: 1.1em;
+}
+
+/* Buttons (Convert, Play, Stop) */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    width: 100%;
+}
+
+button {
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.convert-btn {
+    background-color: green;
+    color: white;
+    flex: 1;
+}
+
+.convert-btn:hover {
+    background-color: #45a049;
+}
+
+.play-btn {
+    background-color: orange;
+    color: white;
+    flex: 1;
+}
+
+.play-btn:hover {
+    background-color: #ff8000;
+}
+
+.stop-btn {
+    background-color: red;
+    color: white;
+    flex: 1;
+}
+
+.stop-btn:hover {
+    background-color: #e60000;
+}
+
+/* Output section */
+.output-container {
+    margin-top: 30px;
+    width: 100%;
+}
+
+#filename {
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Adjustments for responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    button {
+        font-size: 1em;
+    }
+}
